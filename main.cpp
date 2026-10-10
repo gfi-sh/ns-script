@@ -179,7 +179,7 @@ bytecode compile(string fin, istream& ifs){
     vector<any> args;
 
     // indentation amount
-    auto it = find_if(ln.begin(), ln.end(), [](char c) { return c != ' '; });
+    auto it = find_if(ln.begin(), ln.end(), [](char c){ return c != ' '; });
     int sp = distance(ln.begin(), it);
     if(sp % 2 != 0){
       throwErr("bad indentation?");
@@ -318,7 +318,7 @@ void exec(const bytecode& cd, size_t& pc){
     return false;
   };
 
-  auto executeBlock = [&](size_t s_pc, size_t e_pc) {
+  auto executeBlock = [&](size_t s_pc, size_t e_pc){
     size_t ip = s_pc;
     while(ip < e_pc){
       exec(cd, ip);
