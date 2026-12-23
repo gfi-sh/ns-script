@@ -4,7 +4,7 @@ peak interpreted programming language written in C++
 ## usage
 
 ```bash
-g++ main.cpp -o ns
+g++ main.cpp -o ns --std=c++23
 ```
 
 ```bash
